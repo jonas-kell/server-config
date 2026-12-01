@@ -18,7 +18,20 @@ tar -xzf - -C "$HOME"
 
 ## Rest
 
-- mounts / favourites in file manager
+### mounts / favourites in file manager
+
+add
+
+GTK_USE_PORTAL=1
+
+to "nano /etc/environment"
+
+to force apps (like Libre Office) to use the cosmic file-picker and not the old Gnome one (that results in mis-matched pins/favourites)
+
+-> this was not enough to achieve the desired result
+
+### Rest
+
 - get Wifiman working
 
 https://github.com/cosmic-utils
