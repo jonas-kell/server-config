@@ -116,6 +116,12 @@ For how to do this, see [this documentation](./docker/Readme.md)
 
 ## Bugs
 
+### Containerd - AppArmor privilages
+
+This is now fixed, as the version v1.37.4+k3s1 of k3s contains a fix.
+
+#### History
+
 Combination of Ubuntu 26.04 and k3s Postgresql: [Issue](https://github.com/containerd/containerd/pull/14487#issuecomment-6546999621)
 
 ```cmd
