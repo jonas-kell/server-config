@@ -76,24 +76,10 @@
 # sudo dpkg --purge wifiman-desktop
 # then: reinstall using this script
 
-# actual fix:
+# ---
 
-# sudo cp -a /usr/lib/wifiman-desktop/wg-quick /usr/lib/wifiman-desktop/wg-quick.bak
-# sudoedit /usr/lib/wifiman-desktop/wg-quick
-# replace these two blocks with:
+# Further digging: old compatibility thing that causes problems remains:
+# apt-cache rdepends resolvconf
 
-# HAVE_SET_DNS=0
-# set_dns() {
-#     [[ ${#DNS[@]} -gt 0 ]] || return 0
-#     cmd resolvectl dns "$INTERFACE" "${DNS[@]}"
-#     cmd resolvectl domain "$INTERFACE" "~."
-#     cmd resolvectl default-route "$INTERFACE" yes
-#     HAVE_SET_DNS=1
-# }
-#
-# unset_dns() {
-#     [[ ${#DNS[@]} -gt 0 ]] || return 0
-#     cmd resolvectl revert "$INTERFACE"
-# }
-
-# TODO -> integrate in automatic installation
+# If nothing depends on it, can be purged
+# sudo dpkg --purge resolvconf
