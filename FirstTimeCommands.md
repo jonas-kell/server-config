@@ -59,7 +59,7 @@ sudo blkid # get the uuid of the drive
 ### /dev/sdb1: LABEL="pi-data-backup" UUID="0a569030-6399-47ed-972d-d51f7dc5c0fe" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="a84dd232-75d6-a245-9ec5-64b35e8f3f8b"
 
 sudo mkdir /kubernetes-data
-sudo chmod 000 /kubernetes-data # make mountpoint folder itself unwritable!! (in case drice is missing later)
+sudo chmod 000 /kubernetes-data # make mountpoint folder itself unwritable!! (in case drive is missing later)
 
 sudo mkdir /pi-data-backup
 sudo chmod 000 /pi-data-backup
@@ -85,6 +85,12 @@ sudo chmod 755 /kubernetes-data
 
 sudo chown root:root /pi-data-backup
 sudo chmod 755 /pi-data-backup
+```
+
+## Check how much of the disks is used
+
+```cmd
+df -h
 ```
 
 ## Test speed of a disk
@@ -160,7 +166,7 @@ r 41.7 MB/s
 
 ## Switch to more stable USB driver (UAS -> usb-storage)
 
-Necessary for ONLY incompatible USB-Sata adapters. 
+Necessary for ONLY incompatible USB-Sata adapters.
 [List of compatible adapters](https://forum-raspberrypi.de/forum/thread/47876-magische-usb-sata-adapter-und-wo-sie-zu-finden-sind/)
 
 I now currently use [This one](https://www.amazon.de/gp/product/B07NYC6LKB) successfully.
