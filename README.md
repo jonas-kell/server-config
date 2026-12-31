@@ -56,6 +56,7 @@ This is also my automatically deployed dotfiles repository (see below)
   - Other TODOs
     - TODO [batch-viewer-for-reddit proxy](https://github.com/jonas-kell/batch-viewer-for-reddit)
     - TODO [license key management](https://github.com/jonas-kell/jta-display-wall-adapter)
+    - TODO [5e tools hosted version](./flux-clusters/piserver/apps/5e-tools/Readme.md)
 
 ## Local installation
 
