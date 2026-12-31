@@ -211,3 +211,55 @@ sudo sh -c 'rm -f /etc/resolv.conf && ln -s /run/systemd/resolve/resolv.conf /et
 
 systemctl restart systemd-resolved
 ```
+
+## Setup git server
+
+Local git storage and sync for non-Github/Gitlab projects.
+
+```cmd
+sudo apt install git
+
+sudo mkdir -p /kubernetes-data/git/
+
+sudo adduser --system --group --shell /bin/bash git
+
+sudo chown -R git:git /kubernetes-data/git/
+
+sudo mkdir -p /home/git/.ssh
+sudo usermod -d /home/git git
+sudo chmod 700 /home/git/.ssh
+sudo chown -R git:git /home/git/.ssh
+sudo touch /home/git/.ssh/authorized_keys
+sudo chown git:git /home/git/.ssh/authorized_keys
+sudo chmod 600 /home/git/.ssh/authorized_keys
+
+sudo ln -s /kubernetes-data/git /repos
+```
+
+Once everything works, you can prevent the Git user from opening an interactive shell.
+
+```cmd
+sudo chsh -s "$(command -v git-shell)" git
+```
+
+(undo)
+
+```cmd
+sudo chsh -s /bin/bash git
+```
+
+### Add a valid login key for the git user
+
+```cmd
+ssh-keygen # name it e.g. ~/.ssh/id_ed25519_gitpiserver
+
+cat ~/.ssh/id_ed25519_gitpiserver.pub | ssh pi@piserver.kellehorreur.de 'sudo tee -a /home/git/.ssh/authorized_keys > /dev/null'
+```
+
+### Usage
+
+```cmd
+ssh git@piserver.kellehorreur.de 'git init --bare /repos/DnD-Campaign-TBDC.git'
+git remote add piserver git@piserver.kellehorreur.de:/repos/DnD-Campaign-TBDC.git
+git push -u piserver
+```
