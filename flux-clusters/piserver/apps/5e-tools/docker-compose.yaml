@@ -1,0 +1,6 @@
+services:
+  5etools:
+    image: ghcr.io/5etools-mirror-3/5etools-src:2.42.1
+    restart: unless-stopped
+    ports:
+      - "8987:80"
