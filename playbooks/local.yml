@@ -48,7 +48,7 @@
             # dotfiles_python_apt_ppa: true
             # dotfiles_install_signal: true
             # dotfiles_install_tmux: true
-            # dotfiles_install_wifiman: true
+            dotfiles_install_wifiman: true
 
             # ! deprecated (was for PopOS jammy)
             # dotfiles_gnome_extensions: true
